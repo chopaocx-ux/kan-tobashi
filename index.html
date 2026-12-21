@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1b2430" />
+  <title>缶飛ばし</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-row">
+        <div class="stat">
+          <span class="label">スコア</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="hud-center">
+          <div id="stage-name" class="stage-name">はじめの棚</div>
+          <div id="remain" class="remain">のこり 3</div>
+        </div>
+        <div class="stat">
+          <span class="label">のこり缶</span>
+          <span id="throws" class="value">3</span>
+        </div>
+      </div>
+      <div class="hud-row hud-sub">
+        <div class="stat slim">
+          <span class="label">ハイスコア</span>
+          <span id="best" class="value">0</span>
+        </div>
+        <button id="mute" class="icon-btn" type="button" aria-label="音">音</button>
+      </div>
+    </div>
+
+    <div id="combo" class="combo hidden">
+      <span id="combo-num">2</span>
+      <span class="combo-label">コンボ</span>
+    </div>
+
+    <div id="banner" class="banner hidden"></div>
+    <p id="hint" class="hint-bar hidden">缶をひっぱって、はなす</p>
+
+    <section id="title" class="overlay">
+      <div class="panel title-panel">
+        <p class="eyebrow">夜店のまとあて</p>
+        <h1>缶飛ばし</h1>
+        <p class="lead">缶をはじいて飛ばし、棚の缶を落とす。</p>
+        <p class="hint">缶をひっぱって、はなす</p>
+        <button id="start" class="primary" type="button">はじめる</button>
+        <p id="title-best" class="sub">ハイスコア 0</p>
+      </div>
+    </section>
+
+    <section id="clear" class="overlay hidden">
+      <div class="panel">
+        <p class="eyebrow" id="clear-kicker">ぜんぶ落ちた</p>
+        <h2>クリア</h2>
+        <p id="clear-detail" class="lead"></p>
+        <button id="next" class="primary" type="button">つぎへ</button>
+      </div>
+    </section>
+
+    <section id="fail" class="overlay hidden">
+      <div class="panel">
+        <p class="eyebrow">まだ残ってる</p>
+        <h2>やりなおし</h2>
+        <p class="lead">缶が足りなかった。もう一回。</p>
+        <button id="retry" class="primary" type="button">もういちど</button>
+      </div>
+    </section>
+
+    <section id="result" class="overlay hidden">
+      <div class="panel">
+        <p class="eyebrow">おしまい</p>
+        <h2 id="rank">缶見習い</h2>
+        <p id="result-detail" class="lead"></p>
+        <button id="again" class="primary" type="button">もういちど</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/matter.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
